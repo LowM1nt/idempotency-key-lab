@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Idempotência</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> demonstração interativa</span>
+    <h1>Laboratório de Idempotência</h1>
+    <p class="sub">Quando a rede cai depois do envio, o cliente tenta de novo. Com uma chave de idempotência, a nova tentativa devolve a resposta gravada e nada é executado duas vezes. Envie o pedido, tente de novo com a mesma chave e depois mude o valor para ver o conflito.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="form-grade">
+      <div>
+        <label class="rotulo" for="chave">Chave de idempotência</label>
+        <input id="chave" type="text" value="compra-42">
+      </div>
+      <div>
+        <label class="rotulo" for="valor">Valor do pedido (reais)</label>
+        <input id="valor" type="number" value="250" min="1">
+      </div>
+    </div>
+    <div class="acoes">
+      <button class="primario" id="enviar" type="button">Enviar pedido</button>
+      <button class="secundario" id="nova-chave" type="button">Gerar nova chave</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Mesma chave, mesmo corpo</h2>
+      <p>A resposta gravada volta na hora, com o mesmo número de pedido. O servidor não cria nada novo.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Mesma chave, corpo diferente</h2>
+      <p>Conflito 409. A chave já representa outra operação, então nada é executado e o cliente precisa gerar outra chave.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Falha libera a chave</h2>
+      <p>Se a execução falha, nada fica gravado. A nova tentativa com a mesma chave pode executar de verdade.</p>
+    </article>
+  </section>
+
+  <footer class="rodape">
+    Projeto pessoal de estudo. Código e testes em
+    <a href="https://github.com/LowM1nt/idempotency-key-lab">github.com/LowM1nt/idempotency-key-lab</a>.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
