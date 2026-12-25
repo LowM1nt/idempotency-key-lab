@@ -1,0 +1,1 @@
+{"description":"Laboratório de idempotência com chave de deduplicação: nova tentativa devolve a resposta gravada sem executar de novo.","name":"idempotency-key-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}
